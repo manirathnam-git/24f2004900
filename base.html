@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+    /* General Resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Page Layout for Sticky Footer */
+.page-wrapper {
+    background: linear-gradient(to right, #dbeafe, #f3e8ff); /* from-blue-100 to-purple-100 */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar Styling */
+.main-navbar {
+    background: linear-gradient(to right, #2563eb, #9333ea); /* from-blue-600 to-purple-600 */
+    padding: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+}
+
+.nav-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Flash Messages */
+.flash-container {
+    max-width: 1200px;
+    margin: 1.5rem auto 0;
+    padding: 0 1rem;
+}
+
+.flash-message {
+    background-color: #ef4444; /* red-500 */
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Content Area */
+.main-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    flex-grow: 1;
+    padding: 1.5rem;
+}
+
+/* Footer Styling */
+.main-footer {
+    background-color: #1f2937; /* gray-800 */
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: auto;
+}
+
+/* Utility Class for Content Spacing (Tailwind space-y-8 equivalent) */
+.space-y-8 > * + * {
+    margin-top: 2rem;
+}
+</style>
+<head>
+    <meta charset="UTF-8">
+    <title>Placement Portal</title>
+</head>
+
+<body class="page-wrapper">
+
+    <nav class="main-navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">💼 Placement Portal</h1>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+
+                {% if session.get('role') %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                {% endif %}
+
+                <a href="{{ url_for('student_register') }}">Student Register</a>
+                <a href="{{ url_for('company_register') }}">Company Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flash-container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <div class="flash-message">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; {{ current_year }} Placement Portal. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

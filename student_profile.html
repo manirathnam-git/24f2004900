@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body { background-color: #f8fafc; font-family: 'Segoe UI', sans-serif; }
+    .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    
+    .card {
+        background: white; border-radius: 12px; border: 1px solid #e2e8f0;
+        padding: 30px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+    }
+
+    .card-header h2 { font-size: 1.4rem; color: #1e293b; margin: 0; }
+
+    .form-group { margin-bottom: 20px; }
+
+    label {
+        display: block; font-size: 0.8rem; font-weight: 700;
+        text-transform: uppercase; color: #64748b; margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="number"], input[type="password"], select, input[type="file"] {
+        width: 100%; padding: 12px; border: 1px solid #cbd5e1;
+        border-radius: 8px; box-sizing: border-box; font-size: 0.95rem;
+    }
+
+    .btn-save {
+        background: #2563eb; color: white; border: none;
+        padding: 14px 28px; border-radius: 8px; font-weight: 700;
+        cursor: pointer; width: 100%; font-size: 1rem; margin-top: 10px;
+    }
+
+    .btn-save:hover { background: #1d4ed8; }
+
+    .current-resume {
+        margin-top: 10px; padding: 10px; background: #f0f9ff;
+        border-radius: 6px; border: 1px solid #bae6fd; font-size: 0.85rem;
+    }
+</style>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>Edit Personal Profile</h2>
+        </div>
+
+        <form action="{{ url_for('student_profile') }}" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" value="{{ student.name }}" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>Branch</label>
+                    <select name="branch">
+                        <option value="CSE" {% if student.branch == 'CSE' %}selected{% endif %}>CSE</option>
+                        <option value="IT" {% if student.branch == 'IT' %}selected{% endif %}>IT</option>
+                        <option value="ECE" {% if student.branch == 'ECE' %}selected{% endif %}>ECE</option>
+                        <option value="MECH" {% if student.branch == 'MECH' %}selected{% endif %}>MECH</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Current CGPA</label>
+                    <input type="number" step="0.01" name="cgpa" value="{{ student.cgpa }}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Resume (PDF only)</label>
+                <input type="file" name="resume" accept=".pdf">
+                {% if student.resume %}
+                <div class="current-resume">
+                    📄 Current: <a href="{{ url_for('static', filename='resumes/' + student.resume) }}" target="_blank">View Uploaded Resume</a>
+                </div>
+                {% else %}
+                <p style="font-size: 0.8rem; color: #dc2626; margin-top: 5px;">⚠️ No resume uploaded. You cannot apply for jobs without a resume.</p>
+                {% endif %}
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 25px 0;">
+
+            <div class="form-group">
+                <label>New Password (Leave blank to keep current)</label>
+                <input type="password" name="password" placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn-save">Update Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .edit-card {
+        max-width: 500px;
+        margin: 3rem auto;
+        padding: 2.5rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 0.5rem;
+        outline: none;
+        transition: all 0.3s ease;
+        background-color: #f8fafc;
+    }
+
+    /* Focus State */
+    .form-input:focus {
+        border-color: #9333ea;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+    }
+
+    /* Empty/Invalid Styling */
+    .form-input:placeholder-shown {
+        border-style: dashed;
+    }
+
+    .form-input:invalid:not(:placeholder-shown) {
+        border-color: #ef4444;
+        background-color: #fef2f2;
+    }
+
+    .btn-update {
+        width: 100%;
+        padding: 0.8rem;
+        background-color: #9333ea;
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: opacity 0.2s;
+    }
+
+    .btn-update:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="edit-card">
+    <h2 style="color: #1e293b; margin-bottom: 1.5rem; text-align: center;">Edit Company Profile</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label">Company Name</label>
+            <input type="text" name="company_name" value="{{ company.company_name }}" placeholder=" " class="form-input"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Contact Email</label>
+            <input type="email" name="email" value="{{ company.email }}" placeholder=" " class="form-input" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Update Password</label>
+            <input type="password" name="password" placeholder="Leave blank to keep current" class="form-input">
+            <small style="color: #64748b; font-size: 0.75rem; display: block; margin-top: 0.5rem;">
+                Only enter a value if you wish to change the password.
+            </small>
+        </div>
+
+        <button type="submit" class="btn-update">Save Company Details</button>
+        <a href="/admin_dashboard"
+            style="display: block; text-align: center; margin-top: 1rem; color: #64748b; text-decoration: none; font-size: 0.9rem;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

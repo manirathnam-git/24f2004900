@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Container & Spacing */
+    .admin-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        border-top: 4px solid #cbd5e1;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Search Forms */
+    .search-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 0.5rem;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+        border-color: #2563eb;
+    }
+
+    /* Management Cards */
+    .card {
+        background-color: #ffffff;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+    }
+
+    /* List Items */
+    .list-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .item-info {
+        font-size: 0.9rem;
+    }
+
+    /* Table Styling for Applications */
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+
+    .admin-table th {
+        text-align: left;
+        padding: 0.75rem;
+        border-bottom: 2px solid #e2e8f0;
+        color: #64748b;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+    }
+
+    .admin-table td {
+        padding: 1rem 0.75rem;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .button-group {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.4rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+        transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+    }
+
+    .btn-blue {
+        background-color: #2563eb;
+    }
+
+    .btn-purple {
+        background-color: #9333ea;
+    }
+
+    .btn-green {
+        background-color: #10b981;
+    }
+
+    .btn-orange {
+        background-color: #f59e0b;
+    }
+
+    .btn-red {
+        background-color: #ef4444;
+    }
+
+    /* Status Colors */
+    .text-green {
+        color: #10b981;
+        font-weight: 600;
+    }
+
+    .text-red {
+        color: #ef4444;
+        font-weight: 600;
+    }
+
+    .bg-blue-light {
+        background-color: #f0f9ff;
+    }
+
+    .bg-purple-light {
+        background-color: #fdf4ff;
+    }
+
+    .bg-green-light {
+        background-color: #f0fdf4;
+    }
+</style>
+
+<div class="admin-container">
+
+
+    <div class="stats-grid">
+        <div class="stat-card" style="border-top-color: #2563eb;">
+            <p class="stat-label">Approved Students</p>
+            <h3 class="stat-value">{{ stats.total_students }}</h3>
+        </div>
+        <div class="stat-card" style="border-top-color: #9333ea;">
+            <p class="stat-label">Approved Companies</p>
+            <h3 class="stat-value">{{ stats.total_companies }}</h3>
+        </div>
+        <div class="stat-card" style="border-top-color: #10b981;">
+            <p class="stat-label">Approved Drives</p>
+            <h3 class="stat-value">{{ stats.total_drives }}</h3>
+        </div>
+        <div class="stat-card" style="border-top-color: #f59e0b;">
+            <p class="stat-label">Total Applications</p>
+            <h3 class="stat-value">{{ stats.total_apps }}</h3>
+        </div>
+    </div>
+
+    <div class="search-row">
+        <form method="GET" action="/search_students" class="search-form">
+            <input type="text" name="q" placeholder="Search students..." class="form-input">
+            <button type="submit" class="btn btn-blue">Search Students</button>
+        </form>
+
+        <form method="GET" action="/search_companies" class="search-form">
+            <input type="text" name="q" placeholder="Search companies..." class="form-input">
+            <button type="submit" class="btn btn-purple">Search Companies</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title" style="color: #2563eb;">👩‍🎓 Student Management</h2>
+        {% for student in students %}
+        <div class="list-item bg-blue-light">
+            <span class="item-info">
+                <strong>{{ student.name }}</strong> (ID: {{ student.student_id }}) | {{ student.branch }} | CGPA: {{
+                student.cgpa }}<br>
+                Status: {% if student.approved %}<span class="text-green">Approved</span>{% else %}<span
+                    class="text-red">Pending</span>{% endif %}
+            </span>
+            <div class="button-group">
+                <a href="/approve_student/{{ student.student_id }}" class="btn btn-green">Approve</a>
+                <a href="/reject_student/{{ student.student_id }}" class="btn btn-orange">Reject</a>
+                <a href="/edit_student/{{ student.student_id }}" class="btn btn-blue">Edit</a>
+                <a href="/block_student/{{ student.student_id }}" class="btn btn-red"
+                    onclick="return confirm('Block/Delete student?')">Block</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2 class="card-title" style="color: #9333ea;">🏢 Company Management</h2>
+        {% for company in companies %}
+        <div class="list-item bg-purple-light">
+            <span class="item-info">
+                <strong>{{ company.company_name }}</strong> ({{ company.email }})<br>
+                Status: {% if company.approved %}<span class="text-green">Approved</span>{% else %}<span
+                    class="text-red">Pending</span>{% endif %}
+            </span>
+            <div class="button-group">
+                <a href="/approve_company/{{ company.company_id }}" class="btn btn-green">Approve</a>
+                <a href="/reject_company/{{ company.company_id }}" class="btn btn-orange">Reject</a>
+                <a href="/edit_company/{{ company.company_id }}" class="btn btn-blue">Edit</a>
+                <a href="/block_company/{{ company.company_id }}" class="btn btn-red"
+                    onclick="return confirm('Block/Delete company?')">Block</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2 class="card-title" style="color: #10b981;">📋 Drive Management</h2>
+        {% for job in jobs %}
+        <div class="list-item bg-green-light">
+            <div class="item-info">
+                <strong>{{ job.title }}</strong><br>
+                {{ job.company.company_name }} | Package: {{ job.package }}<br>
+                Status: {% if job.approved %}<span class="text-green">Live</span>{% else %}<span
+                    class="text-red">Hidden</span>{% endif %}
+            </div>
+            <div class="button-group">
+                <a href="/approve_job/{{ job.job_id }}" class="btn btn-green">Approve</a>
+                <a href="/reject_job/{{ job.job_id }}" class="btn btn-orange">Reject</a>
+                <a href="/block_job/{{ job.job_id }}" class="btn btn-red"
+                    onclick="return confirm('Delete drive?')">Block</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2 class="card-title" style="color: #f59e0b;">📝 Recent Applications</h2>
+        <div style="overflow-x: auto;">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td><strong>{{ app.student.name }}</strong></td>
+                        <td>{{ app.job.title }}</td>
+                        <td>{{ app.job.company.company_name }}</td>
+                        <td>
+                            {% if app.status == 'Shortlisted' %}
+                            <span class="text-green">{{ app.status }}</span>
+                            {% else %}
+                            <span style="color: #64748b;">{{ app.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/delete_application/{{ app.app_id }}" class="btn btn-red" onclick="return confirm('Remove application?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #94a3b8; padding: 2rem;">No applications
+                            registered.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card" style="border-top: 4px solid #10b981; margin-top: 2rem;">
+        <h2 class="card-title" style="color: #059669;">🏆 Placement History (Wall of Fame)</h2>
+        <div style="overflow-x: auto;">
+            <table class="admin-table">
+                <thead>
+                    <tr style="background-color: #f0fdf4;">
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Branch</th>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Package</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in placement_history %}
+                    <tr>
+                        <td>#{{ record.student.student_id }}</td>
+                        <td><strong>{{ record.student.name }}</strong></td>
+                        <td>{{ record.student.branch }}</td>
+                        <td>{{ record.job.company.company_name }}</td>
+                        <td><span class="btn-blue" style="padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">{{
+                                record.job.title }}</span></td>
+                        <td class="text-green"><strong>{{ record.job.package }}</strong></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #94a3b8; padding: 2rem;">
+                            No successful placements recorded yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
