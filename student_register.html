@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Center the card on the screen */
+.auth-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+/* Card Styling */
+.auth-card {
+    background-color: #ffffff;
+    padding: 2rem;
+    width: 100%;
+    max-width: 28rem; /* 448px */
+    border-radius: 0.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.auth-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: #2563eb; /* Blue-600 */
+    margin-bottom: 1.5rem;
+}
+
+/* Form Spacing */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* space-y-5 */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151; /* Gray-700 */
+    margin-bottom: 0.25rem;
+}
+
+/* Input Styling */
+.form-control {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); /* Blue focus ring */
+}
+
+/* Blue Submit Button */
+.btn-submit-blue {
+    width: 100%;
+    background-color: #2563eb; /* Blue-600 */
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+
+.btn-submit-blue:hover {
+    background-color: #1d4ed8; /* Blue-700 */
+}
+</style>
+<div class="auth-page-container">
+    <div class="auth-card">
+        <h2 class="auth-title">🎓 Student Registration</h2>
+
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Enter password"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="branch" class="form-label">Branch</label>
+                <input type="text" id="branch" name="branch" class="form-control" placeholder="Enter branch" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cgpa" class="form-label">CGPA</label>
+                <input type="text" id="cgpa" name="cgpa" class="form-control" placeholder="Enter CGPA" required>
+            </div>
+
+            <button type="submit" class="btn-submit-blue">
+                Register
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

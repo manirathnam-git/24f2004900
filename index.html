@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Layout & Hero Card */
+.hero-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 1rem;
+}
+
+.hero-card {
+    background-color: #ffffff;
+    padding: 2.5rem; /* p-10 */
+    width: 100%;
+    max-width: 48rem; /* max-w-3xl */
+    margin: 0 auto;
+    text-align: center;
+    border-radius: 0.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.hero-title {
+    font-size: 2.25rem; /* text-4xl */
+    font-weight: 700;
+    color: #2563eb; /* text-blue-600 */
+    margin-bottom: 1rem;
+}
+
+.hero-description {
+    color: #374151; /* text-gray-700 */
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.highlight {
+    font-weight: 600;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default: 1 column */
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Tablet and Desktop Grid (MD: grid-cols-3) */
+@media (min-width: 768px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.feature-item {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.feature-heading {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.feature-text {
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+/* Feature Colors */
+.bg-blue-light {
+    background-color: #dbeafe; /* blue-100 */
+}
+
+.bg-purple-light {
+    background-color: #f3e8ff; /* purple-100 */
+}
+
+.bg-green-light {
+    background-color: #dcfce7; /* green-100 */
+}
+</style>
+<div class="hero-container">
+    <div class="hero-card">
+        <h1 class="hero-title">🎓 Welcome to Placement Portal</h1>
+        <p class="hero-description">
+            The Placement Portal connects <span class="highlight">Students</span>,
+            <span class="highlight">Companies</span>, and <span class="highlight">Admins</span>
+            in a secure and efficient way. Students can apply for jobs, Companies can post opportunities,
+            and Admins can manage the entire placement process seamlessly.
+        </p>
+
+        <div class="features-grid">
+            <div class="feature-item bg-blue-light">
+                <h3 class="feature-heading">For Students</h3>
+                <p class="feature-text">Register, upload resumes, and apply for jobs.</p>
+            </div>
+            <div class="feature-item bg-purple-light">
+                <h3 class="feature-heading">For Companies</h3>
+                <p class="feature-text">Post job openings and shortlist candidates.</p>
+            </div>
+            <div class="feature-item bg-green-light">
+                <h3 class="feature-heading">For Admins</h3>
+                <p class="feature-text">Approve users, monitor placements, and generate reports.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
